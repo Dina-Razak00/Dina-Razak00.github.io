@@ -557,6 +557,19 @@ footer { text-align: center; padding: 40px 0 30px; color: var(--deep); font-size
 
 /* Nymeria (from Hey Jane!) naps on the game's picture */
 .shot-wrap { position: relative; }
+.shot.zoom, .thumbs img { cursor: url("img/paw.png") 16 16, zoom-in; }
+.badge {
+  position: absolute; top: 10px; left: 10px;
+  background: #FA5C5C; color: var(--cream);
+  font-family: "Pixelify", sans-serif; font-size: 18px;
+  padding: 2px 10px; box-shadow: 0 0 0 2px var(--ink);
+}
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.thumbs img {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  box-shadow: 0 0 0 2px var(--ink); transition: transform 0.12s ease;
+}
+.thumbs img:hover { transform: translateY(-3px); }
 .shot-wrap .nymeria { position: absolute; top: -46px; right: 14px; width: 96px; height: 48px; }
 
 /* ---------- colour themes (?theme=pink / purple / pages) ---------- */

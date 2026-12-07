@@ -513,7 +513,7 @@ pickSkill(0);
 // ---------- photo viewer: click a cat photo to see it big ----------
 // (also the pictures in "How I made it")
 const viewer = document.querySelector(".viewer");
-document.querySelectorAll(".cat-card img, .devlog .zoom").forEach(photo => photo.addEventListener("click", () => {
+document.querySelectorAll(".cat-card img, .devlog .zoom, .game .zoom").forEach(photo => photo.addEventListener("click", () => {
   viewer.querySelector("img").src = photo.src;
   viewer.querySelector("img").alt = photo.alt;
   const card = photo.closest(".cat-card");

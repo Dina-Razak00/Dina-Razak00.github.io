@@ -547,6 +547,27 @@ const options = new URLSearchParams(location.search);
 document.body.dataset.theme = options.get("theme") || "pages"; // Dina's pick: every page its own colour
 let current = Math.max(0, tabs.findIndex(tab => tab.dataset.page === (options.get("page") || "games")));
 
+// ---------- visitor counter (GoatCounter) ----------
+// Each tab counts as its own page (/about, /games, /skills); link clicks count as events.
+// GoatCounter ignores localhost and file:// so testing on this computer isn't counted.
+function countVisit(path, title, event = false) {
+  const send = () => window.goatcounter.count({ path, title, event });
+  if (window.goatcounter && window.goatcounter.count) send();
+  else {
+    const script = document.querySelector("script[data-goatcounter]");
+    if (script) script.addEventListener("load", send, { once: true });
+  }
+}
+
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href]");
+  if (!link || link.getAttribute("href").startsWith("#")) return;
+  const where = link.getAttribute("href").replace(/^(https?:\/\/|mailto:)/, "").replace(/^www\./, "");
+  countVisit("click: " + where, link.textContent.trim() || where, true);
+});
+
+let lastTracked = null;
+
 function show(index) {
   current = (index + tabs.length) % tabs.length;
   tabs.forEach((tab, i) => tab.classList.toggle("active", i === current));
@@ -554,6 +575,7 @@ function show(index) {
   document.body.dataset.page = page;
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === page));
   document.querySelector(".page-name").textContent = names[page];
+  if (page !== lastTracked) { lastTracked = page; countVisit("/" + page, names[page]); }
 }
 
 tabs.forEach((tab, i) => tab.addEventListener("click", () => show(i)));

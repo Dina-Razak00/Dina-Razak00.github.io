@@ -1,0 +1,487 @@
+// Shared by the site (script.js) and the game level (play.js): the pixel-art pictures and the skills list.
+
+// ---------- pixel art ----------
+// Each picture is a list of rows; every letter is one pixel, "." is see-through.
+const colours = {
+  k: "#3B3324", // outline
+  w: "#FFF8E7", // cream
+  c: "#F1E6C8", // shadowed cream
+  p: "#F2A7B8", // pink
+  q: "#E07A93", // deeper pink (inside the ears)
+  s: "#F6D3B8", // skin
+  h: "#F7B9C6", // pink cat-ear hood
+  g: "#6F6E86", // Nymeria's grey
+  l: "#A9A8BE", // her light grey heart
+  d: "#55546A", // darker grey
+  y: "#E8B04B", // mustard
+  b: "#8A5A3B", // brown
+  m: "#B9B9C8", // blade
+  o: "#5E7F96", // dusty blue (LinkedIn icon)
+  r: "#D9534F", // red
+  u: "#BFE3F2", // sky
+  n: "#7CC46B", // green
+  v: "#9EA2F0", // purple
+  a: "#6C6FC2", // deep purple
+  e: "#25D366", // WhatsApp green
+};
+
+const sprites = {
+  // About Me: a face in a cat-ear hood
+  face: [
+    ".kk..........kk.",
+    ".khk........khk.",
+    ".khqk......kqhk.",
+    ".khhkkkkkkkkhhk.",
+    "khhhhhhhhhhhhhhk",
+    "khhssssssssssshk",
+    "khsssssssssssshk",
+    "khsskssssskssshk",
+    "khsskssssskssshk",
+    "khspssssssspsshk",
+    "khsssssksksssshk",
+    "khhsssssssssshhk",
+    ".khhsssssssshhk.",
+    "..khhhhhhhhhhk..",
+    "...kkkkkkkkkk...",
+  ],
+  // My Games: a controller
+  pad: [
+    "................",
+    "..kkkk....kkkk..",
+    ".kwwwwkkkkwwwwk.",
+    "kwwwwwwwwwwwwwwk",
+    "kwwkwwwwwwwwpwwk",
+    "kwkkkwwwwwwpwpwk",
+    "kwwkwwwwwwwwpwwk",
+    "kwwwwwwkkwwwwwwk",
+    "kcwwwwk..kwwwwck",
+    ".kcwwk....kwwck.",
+    "..kkk......kkk..",
+  ],
+  // Skills: a little sword
+  sword: [
+    "............kkk.",
+    "...........kmmk.",
+    "..........kmmwk.",
+    ".........kmmwk..",
+    "........kmmwk...",
+    ".......kmmwk....",
+    "..k...kmmwk.....",
+    ".kyk.kmmwk......",
+    "..kykmmwk.......",
+    "...kykwk........",
+    "...kbkyk........",
+    "..kbk.kyk.......",
+    ".kbk...k........",
+    "kbk.............",
+    "kk..............",
+  ],
+  // Nymeria asleep, as a loaf (grey, pink ears, light heart on her chest)
+  nymeria: [
+    "..k....k................",
+    ".kpk..kpk...............",
+    ".kggkkggkkkkkkkkkk......",
+    "kggggggggggggggggggk....",
+    "kggggggggggggggggggggk..",
+    "kgkkggkkgggggggggggggk..",
+    "kggggpggglllgggggggggk..",
+    "kgggkgkggllllggggggggk.k",
+    ".kgggggglllllgggggggkkgk",
+    ".kggggggglllgggggggggggk",
+    "..kggggggglgggggggggddk.",
+    "...kkkkkkkkkkkkkkkkkkk..",
+  ],
+  heart: [
+    ".kk.kk.",
+    "kppkppk",
+    "kpppppk",
+    ".kpppk.",
+    "..kpk..",
+    "...k...",
+  ],
+  cloud: [
+    "..........kkkk........",
+    "........kkwwwwkk......",
+    "...kkk.kwwwwwwwwk.....",
+    "..kwwwkwwwwwwwwwwkkk..",
+    ".kwwwwwwwwwwwwwwwwwwk.",
+    "kwwwwwwwwwwwwwwwwwwwwk",
+    "kccwwwwwwwwwwwwwwwwcck",
+    ".kcccccccccccccccccck.",
+    "..kkkkkkkkkkkkkkkkkk..",
+  ],
+  mail: [
+    "kkkkkkkkkk",
+    "kwkwwwwkwk",
+    "kwwkwwkwwk",
+    "kwwwkkwwwk",
+    "kwwwwwwwwk",
+    "kkkkkkkkkk",
+  ],
+  linked: [
+    "kkkkkkkkk",
+    "kowoooook",
+    "koooooook",
+    "kowowwwok",
+    "kowowowok",
+    "kowowowok",
+    "koooooook",
+    "kkkkkkkkk",
+  ],
+  // GitHub: the white cat in a dark circle
+  github: [
+    "....kkkkk....",
+    "..kkkkkkkkk..",
+    ".kkwkkkkkwkk.",
+    ".kkwwkkkwwkk.",
+    "kkwwwwwwwwwkk",
+    "kkwwwwwwwwwkk",
+    "kkwwwwwwwwwkk",
+    "kkkwwwwwwwkkk",
+    "kkkkkwwwkkkkk",
+    ".kwkkwwwkkkk.",
+    ".kkwwwwwkkkk.",
+    "..kkkkkkkkk..",
+    "....kkkkk....",
+  ],
+  // WhatsApp: a green speech bubble with a white phone
+  whatsapp: [
+    "...kkkkk...",
+    ".kkeeeeekk.",
+    ".keeeeeeek.",
+    "keewweeeeek",
+    "keewweeeeek",
+    "keeewweeeek",
+    "keeeewwweek",
+    "keeeeewweek",
+    ".keeeeeeek.",
+    "kkkeeeeekk.",
+    "kkk.kkkk...",
+  ],
+  paper: [
+    "kkkkkk..",
+    "kwwwwkk.",
+    "kwkkwwkk",
+    "kwwwwwwk",
+    "kwkkkkwk",
+    "kwwwwwwk",
+    "kwkkkkwk",
+    "kwwwwwwk",
+    "kkkkkkkk",
+  ],
+  // ----- Skills inventory items -----
+  unity: [
+    ".....kk.....",
+    "...kkwwkk...",
+    ".kkwwwwwwkk.",
+    "kwwwwwwwwwwk",
+    "kllkwwwwkggk",
+    "kllllkkggggk",
+    "kllllkkggggk",
+    "kllllkkggggk",
+    ".kkllkkggkk.",
+    "...kkkkkk...",
+  ],
+  scroll: [
+    ".kkkkkkkkkk.",
+    "kcwwwwwwwwck",
+    ".kwkkkkkkwk.",
+    ".kwwwwwwwwk.",
+    ".kwkkkkkwwk.",
+    ".kwwwwwwwwk.",
+    ".kwkkkkkkwk.",
+    ".kwwwwwwwwk.",
+    "kcwwwwwwwwck",
+    ".kkkkkkkkkk.",
+  ],
+  snake: [
+    "....kkkk....",
+    "...knnnnk...",
+    "...knknnk...",
+    "...knnnnkr..",
+    "....kknnk...",
+    ".kkkkknnk...",
+    "knnnnnnnk...",
+    "knnkkkkk....",
+    "knnnnnnnnkk.",
+    ".kkkkknnnnyk",
+    "......kkkkk.",
+  ],
+  branch: [
+    "..kkk.......",
+    ".kyyyk..kkk.",
+    ".kyyyk.kyyyk",
+    "..kbk..kyyyk",
+    "..kbk...kbk.",
+    "..kbk..kbk..",
+    "..kbkkkbk...",
+    "..kbbbbk....",
+    "..kbk.......",
+    ".kyyyk......",
+    ".kyyyk......",
+    "..kkk.......",
+  ],
+  crystal: [
+    "...kkkkkk...",
+    "..kvvvvwwk..",
+    ".kvvvvvvwwk.",
+    ".kvvvvvvvwk.",
+    ".kvvpvvvvvk.",
+    ".kvvvvvvvvk.",
+    "..kvvvvvvk..",
+    "...kkkkkk...",
+    "..kyyyyyyk..",
+    ".kbbbbbbbbk.",
+    ".kkkkkkkkkk.",
+  ],
+  quill: [
+    "..........kk",
+    ".........kwk",
+    "........kwwk",
+    ".......kwwk.",
+    "......kwwck.",
+    ".....kwwck..",
+    "....kwwck...",
+    "...kwcck....",
+    "...kcck.....",
+    "..kkk.......",
+    ".kk.........",
+    "kk..........",
+  ],
+  spellbook: [
+    ".kkkkkkkkk.",
+    "kaaaaaaaaak",
+    "kavvvvvvvak",
+    "kavvvyvvvak",
+    "kavvyyyvvak",
+    "kavvvyvvvak",
+    "kavvvvvvvak",
+    "kaaaaaaaaak",
+    "kwwwwwwwwwk",
+    ".kkkkkkkkk.",
+  ],
+  brush: [
+    ".........kk.",
+    "........kbbk",
+    ".......kbbk.",
+    "......kbbk..",
+    ".....kbbk...",
+    "....kmmk....",
+    "...kmmk.....",
+    "..kppk......",
+    ".kpppk......",
+    "kpppk.......",
+    "kppk........",
+    ".kk.........",
+  ],
+  globe: [
+    "...kkkkkk...",
+    "..kuunnuuk..",
+    ".kunnnnuuuk.",
+    "kuunnnuuuuuk",
+    "kuuunnuunnuk",
+    "kuuuuuunnnuk",
+    "kunnuuuunnuk",
+    "knnnnuuuuuuk",
+    ".kunnuuuuuk.",
+    "..kuuuuuuk..",
+    "...kkkkkk...",
+  ],
+  magnifier: [
+    "..kkkk......",
+    ".kuuwuk.....",
+    "kuuuuwuk....",
+    "kuuuuuuk....",
+    "kuuuuuuk....",
+    ".kuuuuk.....",
+    "..kkkkbk....",
+    "......kbk...",
+    ".......kbk..",
+    "........kbk.",
+    ".........kk.",
+  ],
+  speech: [
+    ".kkkkkkkkkk.",
+    "kwwwwwwwwwwk",
+    "kwwwwwwwwwwk",
+    "kwwpwwpwwpwk",
+    "kwwwwwwwwwwk",
+    ".kkwwkkkkkk.",
+    ".kwwk.......",
+    ".kk.........",
+  ],
+  bubbles: [
+    "kkkkkkk.....",
+    "kvvvvvk.....",
+    "kvwvwvk.....",
+    "kvvvvvkkkkkk",
+    "kkvkkkpppppk",
+    ".kk..kpwpwpk",
+    ".....kpppppk",
+    ".....kkkpkkk",
+    ".......kk...",
+  ],
+  tube: [ // (empty rows around it keep it the same size as the other items)
+    "..........",
+    "..........",
+    "..kkkkkk..",
+    "...kwwk...",
+    "...kwwk...",
+    "...kwwk...",
+    "...kppk...",
+    "...kppk...",
+    "...kpqk...",
+    "...kppk...",
+    "....kk....",
+    "..........",
+  ],
+  medal: [
+    "kkk....kkk",
+    "kvvk..kppk",
+    ".kvvkkppk.",
+    "..kvvppk..",
+    "...kkkk...",
+    "..kyyyyk..",
+    ".kyywyyyk.",
+    ".kyyyyyyk.",
+    ".kyyyyyyk.",
+    "..kyyyyk..",
+    "...kkkk...",
+  ],
+  // music player buttons (drawn in one colour, so CSS can recolour them)
+  play: [
+    "k......",
+    "kkk....",
+    "kkkkk..",
+    "kkkkkkk",
+    "kkkkk..",
+    "kkk....",
+    "k......",
+  ],
+  pause: [
+    "kk.kk",
+    "kk.kk",
+    "kk.kk",
+    "kk.kk",
+    "kk.kk",
+    "kk.kk",
+    "kk.kk",
+  ],
+  prev: [
+    "k.....k",
+    "k....kk",
+    "k...kkk",
+    "k..kkkk",
+    "k...kkk",
+    "k....kk",
+    "k.....k",
+  ],
+  next: [
+    "k.....k",
+    "kk....k",
+    "kkk...k",
+    "kkkk..k",
+    "kkk...k",
+    "kk....k",
+    "k.....k",
+  ],
+  shuffle: [
+    ".......k.",
+    "kk...kkkk",
+    "..k.k..k.",
+    "...k.....",
+    "..k.k..k.",
+    "kk...kkkk",
+    ".......k.",
+  ],
+  repeat: [
+    ".....k...",
+    ".kkkkkk..",
+    "k....k...",
+    "k.......k",
+    "...k....k",
+    "..kkkkkk.",
+    "...k.....",
+  ],
+  speaker: [
+    "...k.....",
+    "..kk...k.",
+    "kkkk.k..k",
+    "kkkk.k..k",
+    "kkkk.k..k",
+    "..kk...k.",
+    "...k.....",
+  ],
+  fold: [
+    "kk...kk",
+    ".kk.kk.",
+    "..kkk..",
+    "...k...",
+  ],
+  unfold: [
+    "...k...",
+    "..kkk..",
+    ".kk.kk.",
+    "kk...kk",
+  ],
+  mute: [
+    "...k.....",
+    "..kk.....",
+    "kkkk.k.k.",
+    "kkkk..k..",
+    "kkkk.k.k.",
+    "..kk.....",
+    "...k.....",
+  ],
+};
+
+// Billie and Angel, Dina's real cats: the same sleepy tabby loaf, each in their own colours
+// (g = fur, d = stripes, l = white chest and chin, p = ears and nose, c = collar)
+const catLoaf = [
+  "..k....k................",
+  ".kpk..kpk...............",
+  ".kggkkggkkkkkkkkkk......",
+  "kgdgggdgggdggggdgggk....",
+  "kggggggggggdggggdggggk..",
+  "kgkkggkkgggdggggdggggk..",
+  "kglllpllggggggggggggdk..",
+  "kgllkllggggggggggggggk.k",
+  ".kccccccggggggggggggkkdk",
+  ".kgllllggggggggggggggggk",
+  "..kggggggggdgggggggddk.",
+  "...kkkkkkkkkkkkkkkkkkk..",
+];
+sprites.billie = { rows: catLoaf, palette: { g: "#DDD6C8", d: "#A99580", l: "#FBF8F2", p: "#F2A7B8", c: "#3F8FD6", k: "#4A4038" } };
+sprites.angel = { rows: catLoaf, palette: { g: "#9A7853", d: "#5C4430", l: "#EFE6D6", p: "#E3A09A", c: "#9A7853", k: "#33281E" } };
+
+// Turns a picture into crisp SVG squares.
+function pixelSvg(rows, palette = {}) {
+  const width = Math.max(...rows.map(r => r.length));
+  let rects = "";
+  rows.forEach((row, y) => {
+    [...row].forEach((ch, x) => {
+      const fill = palette[ch] || colours[ch];
+      if (fill) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${fill}"/>`;
+    });
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${rows.length}" shape-rendering="crispEdges">${rects}</svg>`;
+}
+
+// ---------- Skills: the RPG inventory items ----------
+const skills = [
+  { sprite: "unity", name: "Unity", desc: "Built and published two games in Unity 6: Hey Jane! and Project Cloud Nine. Editor, GameObjects, 2D/3D physics and UI systems." },
+  { sprite: "scroll", name: "C# Scripting", desc: "Gameplay and UI scripting in Unity with C#." },
+  { sprite: "snake", name: "Python", desc: "Pearson IT Specialist – Python certified. Data types, flow control, file handling, debugging and unit testing (unittest)." },
+  { sprite: "branch", name: "Git & GitHub", desc: "Version control and project backups with Git and GitHub Desktop." },
+  { sprite: "crystal", name: "AI Tools", desc: "AI tools used as part of the development workflow, with every feature planned, reviewed and tested in Unity." },
+  { sprite: "quill", name: "Story & Dialogue", desc: "Wrote the full 7-chapter story and all dialogue for Hey Jane!" },
+  { sprite: "spellbook", name: "Narrative Design", desc: "Designed a story told through gameplay, using in-game chats, emails and a journal to reveal the plot." },
+  { sprite: "brush", name: "Pixel Art & Art Direction", desc: "Created or art-directed the pixel art, illustrations and in-game video for Hey Jane!" },
+  { sprite: "globe", name: "World Building", desc: "Designed a simulated 2003 desktop with working messenger, email, journal, web browser, photo and file apps." },
+  { sprite: "magnifier", name: "Playtesting & Bug Hunting", desc: "Tested every build chapter by chapter, reported bugs with clear reproduction steps, and re-tested fixes before each release." },
+  { sprite: "speech", name: "Communication", desc: "2+ years in customer service across insurance, e-commerce and hospitality. 120+ daily interactions with a 95% satisfaction rating." },
+  { sprite: "heart", name: "Listening & Patience", desc: "Active listening, de-escalation and root-cause problem solving, built through handling escalated customer cases." },
+  { sprite: "bubbles", name: "English & Malay", desc: "Fluent in English and Bahasa Malaysia." },
+  { sprite: "tube", name: "Attention to Detail", desc: "Diploma in Medical Laboratory Technology. 100% accuracy in lab testing and insurance documentation." },
+  { sprite: "medal", name: "Certificates", desc: "Pearson IT Specialist – Python (2026). Unity Essentials Pathway, Unity Technologies (2026)." },
+];

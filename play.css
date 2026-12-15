@@ -1,0 +1,273 @@
+/* The front page: a side-scrolling game through Dina's portfolio (index.html + play.js) */
+@font-face { font-family: "Pixelify"; src: url("fonts/PixelifySans-Bold.ttf"); }
+@font-face { font-family: "Jersey"; src: url("fonts/Jersey10-Regular.ttf"); }
+
+:root {
+  --ink: #3B3324;
+  --cream: #FFF8E7;
+  --pink: #CFAEC5;
+  --pink-deep: #8E5E80;
+  --night: #241A2B;
+  --px: 4px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: "Jersey", sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+* { cursor: url("img/paw.png") 16 16, auto; }
+a, button { cursor: url("img/paw.png") 16 16, pointer; }
+html.pressing, html.pressing * { cursor: url("img/paw_press.png") 16 16, pointer; }
+
+/* 8-bit box with notched corners, same as the main site */
+.box {
+  background: var(--cream);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(-1 * var(--px)) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    0 calc(2 * var(--px)) 0 0 var(--pink-deep);
+}
+
+/* ---------- loading screen ---------- */
+.boot {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--night); color: var(--cream);
+  transition: opacity 0.5s;
+}
+.boot.gone { opacity: 0; pointer-events: none; }
+.boot-player { margin: 0; color: var(--pink); font-size: 26px; letter-spacing: 4px; }
+.boot-title {
+  margin: 8px 0 28px;
+  font-family: "Pixelify", sans-serif; font-size: clamp(56px, 12vw, 120px);
+  letter-spacing: 4px; color: var(--cream);
+  text-shadow: 6px 6px 0 var(--pink-deep);
+}
+.boot-bar { width: min(420px, 80vw); height: 24px; padding: 4px; background: var(--ink); box-shadow: 0 0 0 4px var(--cream); }
+.boot-fill { height: 100%; width: 0; background: var(--pink); transition: width 0.15s steps(4); }
+.boot-text { margin: 16px 0 0; font-size: 26px; letter-spacing: 3px; }
+.boot-start { margin: 28px 0 0; font-family: "Pixelify", sans-serif; font-size: 32px; color: var(--pink); visibility: hidden; }
+.boot.ready .boot-start { visibility: visible; animation: blink 1s steps(1) infinite; }
+.boot.ready .boot-text { visibility: hidden; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- the level ---------- */
+.stage { position: fixed; inset: 0; overflow: hidden; }
+.world { position: absolute; left: 0; top: 0; width: 768px; height: 388px; transform-origin: 0 0; }
+.bg { position: absolute; left: 0; top: 0; width: 768px; height: 388px; image-rendering: pixelated; }
+
+.sprite {
+  position: absolute; left: 0; top: 0;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+.girl   { width: 81px; height: 137px; background-image: url("img/play/girl.png"); }
+.billie { width: 83px; height: 57px; background-image: url("img/play/billie.png"); }
+.angel  { width: 83px; height: 57px; background-image: url("img/play/angel.png"); }
+
+/* speech bubbles live on top of the scaled world, in normal screen pixels */
+.bubbles { position: absolute; inset: 0; pointer-events: none; }
+.bubble {
+  position: absolute; left: 0; top: 0;
+  width: min(440px, 86vw);
+  padding: 14px 18px 12px;
+  font-size: 23px;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.bubble.on { opacity: 1; transform: none; }
+.bubble h3 { margin: 0 0 6px; font-family: "Pixelify", sans-serif; font-size: 22px; color: var(--pink-deep); }
+.bubble p { margin: 0; min-height: 1.2em; }
+.bubble p + p { margin-top: 8px; }
+.bubble .tags { font-size: 18px; color: var(--pink-deep); }
+.bubble .tags + p { margin-top: 4px; }
+.bubble .role { font-size: 20px; }
+.bubble .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; visibility: hidden; }
+.bubble.done .btns { visibility: visible; }
+.bubble.on.done .btns a { pointer-events: auto; }
+.bubble .btn { font-size: 17px; padding: 6px 12px 4px; }
+.btn.itch { background: #FA5C5C; color: #fff; box-shadow: 0 4px 0 0 #B83A3A; }
+.btn.itch:hover { background: #FF7676; }
+
+/* the Eleanor box: the lights are off */
+.bubble.dark { background: #1E1519; color: #EBDCDC;
+  box-shadow: 0 -4px 0 0 #000, 0 4px 0 0 #000, -4px 0 0 0 #000, 4px 0 0 0 #000, 0 8px 0 0 #7A1E26; }
+.bubble.dark h3, .bubble.dark .tags { color: #E0565F; }
+.bubble.dark .tail { background: #1E1519; }
+
+/* Last level: Player 2's contact buttons, with the site's pixel icons */
+.bubble .btns.contact { gap: 8px; }
+.bubble .btns.contact .btn { display: inline-flex; align-items: center; gap: 6px; }
+.bubble .ico { display: inline-block; width: 18px; height: 18px; }
+.bubble .ico svg { display: block; width: 100%; height: 100%; }
+
+/* Level 4: shop shelves open as little inventories (same items as the Skills page) */
+.bubble.shelf { width: min(420px, 86vw); }
+.bubble .shop-intro { font-size: 20px; margin-bottom: 8px; }
+.bubble .inv { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.bubble .slot {
+  width: 60px; height: 60px; border: none; padding: 0;
+  background: #E8DDF0;
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 -5px 0 0 rgba(0, 0, 0, 0.08);
+  display: grid; place-items: center;
+  transition: transform 0.08s ease;
+}
+.bubble.on .slot { pointer-events: auto; }
+.bubble .slot svg { width: 36px; height: 36px; }
+.bubble .slot:hover { transform: translateY(-2px); }
+.bubble .slot.picked { background: var(--cream); box-shadow: inset 0 0 0 3px var(--ink), 0 0 0 4px var(--pink); }
+.bubble .inv-info b { display: block; font-family: "Pixelify", sans-serif; font-size: 22px; color: var(--pink-deep); }
+.bubble .inv-info p { margin-top: 2px; font-size: 22px; }
+
+/* Level 3: the room gets dark around her */
+.dark-layer { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+
+.bubble.big { width: auto; padding: 16px 26px 12px; }
+.bubble.big p { font-family: "Pixelify", sans-serif; font-size: 34px; color: var(--pink-deep); white-space: nowrap; }
+.bubble .tail {
+  position: absolute; bottom: -18px; width: 20px; height: 16px;
+  background: var(--cream);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* cat photos next to "Meet my cats" */
+.photos { position: absolute; left: 0; top: 0; display: flex; gap: 18px; pointer-events: none; }
+.photo {
+  display: flex; flex-direction: column; align-items: center;
+  width: 128px; padding: 8px 8px 4px; border: 0;
+  font: inherit; font-family: "Pixelify", sans-serif; font-size: 18px; color: var(--ink);
+  opacity: 0; transform: translateY(10px) rotate(var(--tilt, -3deg)) scale(0.9);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.photo:nth-child(2) { --tilt: 3deg; transition-delay: 0.08s; }
+.photos.on .photo { opacity: 1; transform: rotate(var(--tilt, -3deg)); pointer-events: auto; }
+.photos.on .photo:hover { transform: rotate(0deg) scale(1.06); }
+.photo img { display: block; width: 112px; height: 150px; object-fit: cover; image-rendering: auto; box-shadow: 0 0 0 2px var(--ink); }
+.photo span { margin-top: 4px; }
+
+.viewer {
+  position: fixed; inset: 0; z-index: 40;
+  display: none; place-items: center;
+  background: rgba(36, 26, 43, 0.8);
+}
+.viewer.open { display: grid; }
+.viewer figure { position: relative; margin: 0; padding: 12px 12px 6px; text-align: center; }
+.viewer img { display: block; max-width: 86vw; max-height: 78vh; image-rendering: auto; box-shadow: 0 0 0 3px var(--ink); }
+.viewer figcaption { margin-top: 6px; font-size: 22px; max-width: 70vw; }
+.viewer .close {
+  position: absolute; top: -18px; right: -18px; width: 36px; height: 36px;
+  border: none; background: var(--pink-deep); color: var(--cream);
+  font-family: "Pixelify", sans-serif; font-size: 22px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* ---------- HUD ---------- */
+.hud { position: fixed; top: 20px; left: 20px; right: 20px; z-index: 25; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.hud .box { padding: 6px 14px 4px; font-family: "Pixelify", sans-serif; font-size: 20px; pointer-events: auto; }
+.hud-right { display: flex; gap: 18px; align-items: flex-start; }
+.skip { color: var(--ink); text-decoration: none; }
+.skip:hover, .sound-btn:hover { background: var(--pink); }
+.sound-btn { border: 0; font: inherit; color: var(--ink); }
+.sound-btn[aria-pressed="false"] { color: #9A8F7E; }
+
+/* level list, top left */
+.hud .level-menu { padding: 0; min-width: 210px; }
+.menu-head {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  padding: 6px 14px 4px; border: 0; background: none;
+  font: inherit; font-family: "Pixelify", sans-serif; font-size: 20px; color: var(--ink); letter-spacing: 1px;
+}
+.menu-head .arrow { transition: transform 0.2s; }
+.level-menu.shut .menu-head .arrow { transform: rotate(-90deg); }
+.menu-list { list-style: none; margin: 0; padding: 0 6px 6px; }
+.level-menu.shut .menu-list { display: none; }
+.menu-list button {
+  display: flex; gap: 10px; width: 100%; padding: 5px 8px 3px; border: 0; background: none; text-align: left;
+  font: inherit; font-size: 21px; color: var(--ink);
+}
+.menu-list button .num { font-family: "Pixelify", sans-serif; font-size: 16px; color: var(--pink-deep); padding-top: 3px; }
+.menu-list button:hover { background: #F1E4EC; }
+.menu-list button.here { background: var(--pink); }
+.menu-list button.here::after { content: "\25C2"; margin-left: auto; color: var(--pink-deep); }
+
+.level-card {
+  position: fixed; left: 50%; top: 34%; z-index: 9;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center;
+  color: var(--cream); text-shadow: 4px 4px 0 var(--ink);
+  pointer-events: none; opacity: 0; transition: opacity 0.6s;
+}
+.level-card.on { opacity: 1; }
+.level-card small { font-size: 30px; letter-spacing: 6px; }
+.level-card b { font-family: "Pixelify", sans-serif; font-size: clamp(48px, 9vw, 88px); letter-spacing: 3px; }
+
+.hint {
+  position: fixed; left: 50%; top: 20px; z-index: 10;
+  transform: translateX(-50%);
+  margin: 0; padding: 6px 16px 4px; white-space: nowrap;
+  transition: opacity 0.5s;
+}
+.hint.gone { opacity: 0; }
+
+/* ---------- level clear ---------- */
+.clear {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(36, 26, 43, 0.75);
+  opacity: 0; pointer-events: none; transition: opacity 0.4s;
+}
+.clear.on { opacity: 1; pointer-events: auto; }
+.clear-box { width: min(560px, 90vw); padding: 24px 28px; text-align: center; }
+.clear-box h2 { margin: 0 0 12px; font-family: "Pixelify", sans-serif; font-size: 40px; color: var(--pink-deep); }
+.clear-box p { margin: 0 0 12px; }
+.clear-box .next { color: var(--pink-deep); }
+.clear-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.btn {
+  font: inherit; font-family: "Pixelify", sans-serif; font-size: 20px;
+  padding: 8px 16px 6px; border: 0;
+  background: var(--pink); color: var(--ink); text-decoration: none;
+  box-shadow: 0 4px 0 0 var(--pink-deep);
+}
+.btn[hidden] { display: none; }
+.btn:hover { background: #DCC0D3; }
+
+/* black wipe between levels */
+.fade { position: fixed; inset: 0; z-index: 30; background: var(--night); opacity: 0; pointer-events: none; transition: opacity 0.6s; }
+.fade.on { opacity: 1; pointer-events: auto; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 0 var(--pink-deep); }
+
+/* play.html?x=... (checking a spot): no fades */
+.still *, .still *::before { transition: none !important; }
+
+@media (max-width: 600px) {
+  body { font-size: 20px; }
+  .bubble { font-size: 20px; }
+  .bubble.big p { font-size: 26px; white-space: normal; }
+  .bubble .tags { font-size: 16px; }
+  .bubble .role { font-size: 18px; }
+  .bubble .btn { font-size: 15px; }
+  .bubble .slot { width: 48px; height: 48px; }
+  .bubble .slot svg { width: 28px; height: 28px; }
+  .bubble .shop-intro, .bubble .inv-info p { font-size: 18px; }
+  .hud { top: 12px; left: 12px; right: 12px; }
+  .hud .box { font-size: 16px; }
+  .photos { gap: 12px; }
+  .photo { width: 100px; font-size: 16px; }
+  .photo img { width: 84px; height: 112px; }
+  .hint { top: 64px; left: 12px; transform: none; font-size: 18px; }
+  .hud .level-menu { min-width: 0; }
+  .menu-head { font-size: 16px; gap: 10px; }
+  .menu-list button { font-size: 19px; }
+  .hud-right { gap: 14px; }
+}

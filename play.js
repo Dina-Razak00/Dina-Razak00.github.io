@@ -129,6 +129,8 @@ LEVELS.push({
   final: true,
   zones: [
     { x: PLAYER2_DESK, html: `<h3>PLAYER 2?</h3>
+      <p>I'm just getting started, and I want to keep making games people love to play.
+      If you'd like to create something together&hellip; <b style="white-space: nowrap">Player 2, join whenever you're ready.</b></p>
       <p class="tags">PRESS A BUTTON TO JOIN</p>
       <div class="btns contact">${contacts.map(c => `<a class="btn" href="${c.href}"${c.href.startsWith("http") || c.href.endsWith(".pdf") ? ` target="_blank" rel="noopener"` : ""}><span class="ico">${spriteSvg(c.icon)}</span>${c.label}</a>`).join("")}</div>` },
   ],

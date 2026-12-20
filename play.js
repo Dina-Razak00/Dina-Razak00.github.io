@@ -70,19 +70,17 @@ const LEVELS = [
     zones: [
       { x: 140, html: `<p>Welcome to my room! Outside of making games, I love cute things, cats, and pixel art; which
         makes it slightly ironic that both of my games turned out to be horror.</p>` },
-      { x: 300, html: `<p>Before getting into game development, I worked in customer service and trained as a medical lab
-        technician. Those experiences taught me patience, attention to detail, and the importance of
-        understanding and listening to people.</p>` },
+      { x: 300, html: `<p>Before games, I worked in customer service and trained as a medical lab technician. It taught me
+        patience, attention to detail, and how to really listen to people.</p>` },
       { x: 440, photos: true, html: `<h3>Meet my cats</h3>
         <p><b>Billie</b> the silver one. Professional fish hunter.</p>
         <p><b>Angel</b> the brown tabby. Supervises everything from the couch.</p>` },
-      { x: 570, html: `<p>I created <b>Hey Jane!</b> from the ground up, writing every line, directing its art, and testing
-        each chapter until it was ready to publish. Working on the game showed me just how much I enjoy
-        creating worlds, stories, and experiences that people can step into.</p>` },
+      { x: 570, html: `<p>I made <b>Hey Jane!</b> from the ground up: every line, the art direction, and testing each chapter.
+        It showed me how much I love creating worlds people can step into.</p>` },
       { x: 680, html: `<p>With <b>I Can Hear You, Eleanor</b>, I took it one step further and made my first 3D game.</p>` },
     ],
-    clear: `<p>Now, I’m looking for my first opportunity in the games industry; whether that’s an internship or
-      junior role, where I can continue learning, grow my skills, and help create games that people enjoy.</p>`,
+    clear: `<p>Now I'm looking for my first role in games, an internship or junior position, where I can keep learning
+      and help make games people enjoy.</p>`,
   },
   {
     name: "A NEW PATH",
@@ -92,23 +90,18 @@ const LEVELS = [
     start: 90, end: 1426, range: 100,
     zones: [
       { x: 200, html: `<h3>Why I Changed Career Paths</h3>
-        <p>For the past few years, I found myself working towards a career that I knew, deep down, wasn't making
-        me happy. Eventually, I realised that I didn't want to keep putting off something I had always wanted to
-        pursue. I wanted to build a career around something I genuinely cared about.</p>` },
-      { x: 460, html: `<p>I've wanted to become a game developer since I was 16. For a long time, though, I convinced myself that
-        programming wasn't for me. I thought being a programmer meant being naturally good at mathematics, which
-        was never my strongest subject, so I put that dream aside and chose a different path.</p>` },
-      { x: 740, html: `<p>As I've grown older, I've become more willing to challenge the assumptions that once held me back. With
-        so many resources, courses, communities, and tools available online today, I realised I didn't need to
-        have everything figured out before I started. I just needed to start learning.</p>` },
-      { x: 1020, html: `<p>My interest in games began through watching YouTubers and streamers play them and seeing how strongly
-        people connected with the experiences they played. I became fascinated by the idea that something created
-        by one person or a small team could bring people together, make them feel something, and become part of
-        their lives.</p>` },
+        <p>For years I worked towards a career that wasn't making me happy. So I decided to stop putting off what
+        I'd always wanted to do.</p>` },
+      { x: 460, html: `<p>I've wanted to make games since I was 16, but I thought programming needed strong maths, which was
+        never my best subject. So I put the dream aside.</p>` },
+      { x: 740, html: `<p>As I got older, I stopped letting that hold me back. With so many courses, communities and tools
+        online, I didn't need to know everything first. I just needed to start.</p>` },
+      { x: 1020, html: `<p>It started with watching YouTubers and streamers, and seeing how much people loved the games they
+        played. Something made by one person or a small team could bring people together.</p>` },
       { x: 1300, big: true, html: `<p>That's what I want to create.</p>` },
     ],
-    clear: `<p>I'm still at the beginning of my journey, but I'm excited to keep learning, experimenting, and building
-      towards the career I've wanted since I was 16.</p>`,
+    clear: `<p>I'm still at the start of my journey, and I'm excited to keep learning and building towards the career
+      I've wanted since I was 16.</p>`,
   },
 ];
 

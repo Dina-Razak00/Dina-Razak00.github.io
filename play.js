@@ -69,12 +69,12 @@ const LEVELS = [
     dark: { from: 470, to: 690, max: 0.72 },   // the lights die down on the way to Eleanor
     beside: 44,                    // bubbles sit beside each machine (half a machine's width away)
     zones: [
-      { x: 327, html: `<h3>Project Cloud Nine</h3>
+      { x: 327, shot: "img/cloudnine.jpg", html: `<h3>Project Cloud Nine</h3>
         <p class="tags">Unity · 2D &amp; 3D · My first game</p>
         <p>My first Unity project: 2D and 3D scenes to explore, things to interact with, and my own
         day/night lighting script.</p>
         <div class="btns"><a class="btn" href="https://play.unity.com/en/games/17d52140-fad4-40cf-8eef-43e1c3bfe3f6/project-cloud-nine" target="_blank" rel="noopener">&#9654; Play it</a></div>` },
-      { x: 562, html: `<h3>Hey Jane!</h3>
+      { x: 562, shot: "img/heyjane.png", html: `<h3>Hey Jane!</h3>
         <p class="tags">Unity 6 · Psychological horror · 7 chapters</p>
         <p>A psychological horror game set inside a 2003 desktop computer. Read Jane's chats, emails and
         journal over seven chapters... and slowly realise someone is watching her.</p>
@@ -84,7 +84,7 @@ const LEVELS = [
           <a class="btn itch" href="https://dina-00.itch.io/hey-jane" target="_blank" rel="noopener">itch.io</a>
           <a class="btn" href="site.html?page=games&amp;devlog=1">How I made it</a>
         </div>` },
-      { x: 686, dark: true, html: `<h3>I Can Hear You, Eleanor</h3>
+      { x: 686, dark: true, shot: "img/eleanor/title.jpg", html: `<h3>I Can Hear You, Eleanor</h3>
         <p class="tags">Unity 6 · 3D first-person horror · Chapter 1 demo</p>
         <p>Eleanor works at a small corner store and lives alone with her dog, Milo. <span style="white-space: nowrap">She left her ex months ago.</span><br>
         but it seems he never really left her...<br>
@@ -136,6 +136,15 @@ LEVELS.push({
   ],
   clear: "",
 });
+
+// Light for each level, over its dimmed background: <name>_lit.png keeps the light sources (lamps, windows,
+// screens, neon) at full brightness, _light_under / _light_over add glows, light pools and sunbeams.
+["bedroom", "street", "arcade", "shop", "studio"].forEach((n, i) => {
+  LEVELS[i].lit = `img/play/${n}_lit.png`;
+  LEVELS[i].lightUnder = `img/play/${n}_light_under.png`;
+  LEVELS[i].lightOver = `img/play/${n}_light_over.png`;
+});
+LEVELS[2].calm = true;             // the arcade is very colourful: its room is washed out more, so the game screens pop
 
 // A shelf's box: its items as inventory slots, and the picked item's name and description underneath
 function shelfHtml(z) {
@@ -271,8 +280,8 @@ function buildBubbles() {
   bubbleLayer.innerHTML = "";
   L.zones.forEach(z => {
     const b = document.createElement("div");
-    b.className = "bubble box" + (z.big ? " big" : "") + (z.dark ? " dark" : "") + (z.shelf ? " shelf" : "");
-    b.innerHTML = (z.shelf ? shelfHtml(z) : z.html) + `<span class="tail"></span>`;
+    b.className = "bubble box" + (z.big ? " big" : "") + (z.dark ? " dark" : "") + (z.shelf ? " shelf" : "") + (z.shot ? " showcase" : "");
+    b.innerHTML = (z.shot ? `<img class="shot" src="${z.shot}" alt="">` : "") + (z.shelf ? shelfHtml(z) : z.html) + `<span class="tail"></span>`;
     bubbleLayer.appendChild(b);
     z.el = b;
     if (z.shelf) {
@@ -314,6 +323,12 @@ function loadLevel(i) {
   world.style.width = bg.style.width = L.w + "px";
   world.style.height = bg.style.height = L.h + "px";
   bg.src = L.bg;
+  for (const [el, src] of [[$(".lit"), L.lit], [$(".light-under"), L.lightUnder], [$(".light-over"), L.lightOver]]) {
+    el.classList.toggle("on", !!src);
+    if (src) el.src = src;
+    el.style.width = L.w + "px"; el.style.height = L.h + "px";
+  }
+  document.documentElement.classList.toggle("calm", !!L.calm);
   girl.floor = L.floorGirl; billie.floor = angel.floor = L.floorCats;
   girl.x = target = L.start; girl.face = 1;
   angel.x = girl.x - angel.behind; billie.x = girl.x - billie.behind;
@@ -327,6 +342,7 @@ function loadLevel(i) {
 // ---------- main loop ----------
 let last = performance.now(), cam = 0, snapCam = false, flicker = 0;
 const darkLayer = $(".dark-layer");
+const tint = $(".tint"), footShadows = document.querySelectorAll(".foot-shadow");
 
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
@@ -402,6 +418,13 @@ function layout(dt) {
     s.el.style.transform = `translate(${(s.x - s.w / 2).toFixed(2)}px, ${s.floor - s.h}px) scaleX(${s.face})`;
   }
 
+  // a soft light around her in the dimmed room, and a shadow under each of them
+  tint.style.background = `radial-gradient(circle at ${girl.x}px ${girl.floor - girl.h * 0.5}px, rgba(24,16,30,0) 70px, rgba(24,16,30,0.42) 190px)`;
+  [girl, angel, billie].forEach((s, n) => {
+    footShadows[n].style.width = (s.w * 0.64) + "px";
+    footShadows[n].style.transform = `translate(${(s.x - s.w * 0.32).toFixed(2)}px, ${s.floor - 5}px)`;
+  });
+
   // which part of the story is she standing at?
   let near = null;
   for (const z of L.zones) if (Math.abs(girl.x - z.x) < L.range) near = z;
@@ -420,6 +443,7 @@ function layout(dt) {
     }
     placeBubble(active, scale, top);
   }
+  document.documentElement.classList.toggle("focus", !!(active && active.shot));   // a game's box is open
   const showPhotos = !!(active && active.photos);
   photos.classList.toggle("on", showPhotos);
   if (showPhotos) placePhotos(active.el);

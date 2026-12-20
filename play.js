@@ -11,56 +11,6 @@ const $ = s => document.querySelector(s);
 // ---------- the levels, and the story told in each, in the order you walk past it ----------
 const LEVELS = [
   {
-    name: "MY ROOM",
-    bg: "img/play/bedroom.png",
-    w: 768, h: 388,                // the bedroom picture, with its front floor strip
-    floorGirl: 372, floorCats: 380,
-    start: 70, end: 744, range: 58,
-    zones: [
-      { x: 140, html: `<p>Hey! I’m Dina, a game developer from Malaysia who loves cute things, cats, and pixel art; which
-        makes it slightly ironic that my first full game turned out to be a psychological horror story.</p>` },
-      { x: 300, html: `<p>Before getting into game development, I worked in customer service and trained as a medical lab
-        technician. Those experiences taught me patience, attention to detail, and the importance of
-        understanding and listening to people.</p>` },
-      { x: 440, photos: true, html: `<h3>Meet my cats</h3>
-        <p><b>Billie</b> the silver one. Professional fish hunter.</p>
-        <p><b>Angel</b> the brown tabby. Supervises everything from the couch.</p>` },
-      { x: 570, html: `<p>I created <b>Hey Jane!</b> from the ground up, writing every line, directing its art, and testing
-        each chapter until it was ready to publish. Working on the game showed me just how much I enjoy
-        creating worlds, stories, and experiences that people can step into.</p>` },
-      { x: 680, html: `<p>Spoiler: my second game, <b>I Can Hear You, Eleanor</b>, is horror too. This time it's
-        in 3D, and the Chapter 1 demo is out now!</p>` },
-    ],
-    clear: `<p>Now, I’m looking for my first opportunity in the games industry; whether that’s an internship or
-      junior role, where I can continue learning, grow my skills, and help create games that people enjoy.</p>`,
-  },
-  {
-    name: "A NEW PATH",
-    bg: "img/play/street.png",
-    w: 1536, h: 680,               // the street picture (768 x 340) shown at double size, so the doors are her size
-    floorGirl: 632, floorCats: 642,
-    start: 90, end: 1426, range: 100,
-    zones: [
-      { x: 200, html: `<h3>Why I Changed Career Paths</h3>
-        <p>For the past few years, I found myself working towards a career that I knew, deep down, wasn't making
-        me happy. Eventually, I realised that I didn't want to keep putting off something I had always wanted to
-        pursue. I wanted to build a career around something I genuinely cared about.</p>` },
-      { x: 460, html: `<p>I've wanted to become a game developer since I was 16. For a long time, though, I convinced myself that
-        programming wasn't for me. I thought being a programmer meant being naturally good at mathematics, which
-        was never my strongest subject, so I put that dream aside and chose a different path.</p>` },
-      { x: 740, html: `<p>As I've grown older, I've become more willing to challenge the assumptions that once held me back. With
-        so many resources, courses, communities, and tools available online today, I realised I didn't need to
-        have everything figured out before I started. I just needed to start learning.</p>` },
-      { x: 1020, html: `<p>My interest in games began through watching YouTubers and streamers play them and seeing how strongly
-        people connected with the experiences they played. I became fascinated by the idea that something created
-        by one person or a small team could bring people together, make them feel something, and become part of
-        their lives.</p>` },
-      { x: 1300, big: true, html: `<p>That's what I want to create.</p>` },
-    ],
-    clear: `<p>I'm still at the beginning of my journey, but I'm excited to keep learning, experimenting, and building
-      towards the career I've wanted since I was 16.</p>`,
-  },
-  {
     name: "MY GAMES",
     bg: "img/play/arcade.png",
     w: 768, h: 388,                // the arcade picture, with its front floor strip
@@ -68,7 +18,9 @@ const LEVELS = [
     start: 110, end: 744, range: 58,
     dark: { from: 470, to: 690, max: 0.72 },   // the lights die down on the way to Eleanor
     beside: 44,                    // bubbles sit beside each machine (half a machine's width away)
+    calm: true,                    // a very colourful room: washed out more, so the game screens pop
     zones: [
+      { x: 160, html: `<p>Hey! I'm Dina, a game developer from Malaysia. Here are the games I've made!</p>` },
       { x: 327, shot: "img/cloudnine.jpg", html: `<h3>Project Cloud Nine</h3>
         <p class="tags">Unity · 2D &amp; 3D · My first game</p>
         <p>My first Unity project: 2D and 3D scenes to explore, things to interact with, and my own
@@ -109,6 +61,55 @@ const LEVELS = [
     ],
     clear: "",
   },
+  {
+    name: "MY ROOM",
+    bg: "img/play/bedroom.png",
+    w: 768, h: 388,                // the bedroom picture, with its front floor strip
+    floorGirl: 372, floorCats: 380,
+    start: 70, end: 744, range: 58,
+    zones: [
+      { x: 140, html: `<p>Welcome to my room! Outside of making games, I love cute things, cats, and pixel art; which
+        makes it slightly ironic that both of my games turned out to be horror.</p>` },
+      { x: 300, html: `<p>Before getting into game development, I worked in customer service and trained as a medical lab
+        technician. Those experiences taught me patience, attention to detail, and the importance of
+        understanding and listening to people.</p>` },
+      { x: 440, photos: true, html: `<h3>Meet my cats</h3>
+        <p><b>Billie</b> the silver one. Professional fish hunter.</p>
+        <p><b>Angel</b> the brown tabby. Supervises everything from the couch.</p>` },
+      { x: 570, html: `<p>I created <b>Hey Jane!</b> from the ground up, writing every line, directing its art, and testing
+        each chapter until it was ready to publish. Working on the game showed me just how much I enjoy
+        creating worlds, stories, and experiences that people can step into.</p>` },
+      { x: 680, html: `<p>With <b>I Can Hear You, Eleanor</b>, I took it one step further and made my first 3D game.</p>` },
+    ],
+    clear: `<p>Now, I’m looking for my first opportunity in the games industry; whether that’s an internship or
+      junior role, where I can continue learning, grow my skills, and help create games that people enjoy.</p>`,
+  },
+  {
+    name: "A NEW PATH",
+    bg: "img/play/street.png",
+    w: 1536, h: 680,               // the street picture (768 x 340) shown at double size, so the doors are her size
+    floorGirl: 632, floorCats: 642,
+    start: 90, end: 1426, range: 100,
+    zones: [
+      { x: 200, html: `<h3>Why I Changed Career Paths</h3>
+        <p>For the past few years, I found myself working towards a career that I knew, deep down, wasn't making
+        me happy. Eventually, I realised that I didn't want to keep putting off something I had always wanted to
+        pursue. I wanted to build a career around something I genuinely cared about.</p>` },
+      { x: 460, html: `<p>I've wanted to become a game developer since I was 16. For a long time, though, I convinced myself that
+        programming wasn't for me. I thought being a programmer meant being naturally good at mathematics, which
+        was never my strongest subject, so I put that dream aside and chose a different path.</p>` },
+      { x: 740, html: `<p>As I've grown older, I've become more willing to challenge the assumptions that once held me back. With
+        so many resources, courses, communities, and tools available online today, I realised I didn't need to
+        have everything figured out before I started. I just needed to start learning.</p>` },
+      { x: 1020, html: `<p>My interest in games began through watching YouTubers and streamers play them and seeing how strongly
+        people connected with the experiences they played. I became fascinated by the idea that something created
+        by one person or a small team could bring people together, make them feel something, and become part of
+        their lives.</p>` },
+      { x: 1300, big: true, html: `<p>That's what I want to create.</p>` },
+    ],
+    clear: `<p>I'm still at the beginning of my journey, but I'm excited to keep learning, experimenting, and building
+      towards the career I've wanted since I was 16.</p>`,
+  },
 ];
 
 // The last level: the empty desk is for Player 2 (the same contact links as the site's contact box)
@@ -139,12 +140,12 @@ LEVELS.push({
 
 // Light for each level, over its dimmed background: <name>_lit.png keeps the light sources (lamps, windows,
 // screens, neon) at full brightness, _light_under / _light_over add glows, light pools and sunbeams.
-["bedroom", "street", "arcade", "shop", "studio"].forEach((n, i) => {
-  LEVELS[i].lit = `img/play/${n}_lit.png`;
-  LEVELS[i].lightUnder = `img/play/${n}_light_under.png`;
-  LEVELS[i].lightOver = `img/play/${n}_light_over.png`;
+LEVELS.forEach(l => {
+  const n = l.bg.replace("img/play/", "").replace(".png", "");
+  l.lit = `img/play/${n}_lit.png`;
+  l.lightUnder = `img/play/${n}_light_under.png`;
+  l.lightOver = `img/play/${n}_light_over.png`;
 });
-LEVELS[2].calm = true;             // the arcade is very colourful: its room is washed out more, so the game screens pop
 
 // A shelf's box: its items as inventory slots, and the picked item's name and description underneath
 function shelfHtml(z) {
@@ -174,7 +175,7 @@ angel.behind = 66;  angel.speed = SPEED * 1.2;
 let target = 0;                    // where the scroll wants her to be
 
 // ---------- input ----------
-if (matchMedia("(pointer: coarse)").matches) $(".hint").innerHTML = "swipe to walk";
+if (matchMedia("(pointer: coarse), (max-width: 600px)").matches) $(".hint").innerHTML = "hold <b>&#9664; &#9654;</b> to walk";
 let started = false, paused = false, viewing = false, keyDir = 0, walked = 0;
 
 function push(delta) {
@@ -210,6 +211,20 @@ addEventListener("keydown", e => {
 addEventListener("keyup", e => {
   if ((keyDir === 1 && (e.key === "ArrowRight" || e.key === "d" || e.key === "D")) ||
       (keyDir === -1 && (e.key === "ArrowLeft" || e.key === "a" || e.key === "A"))) keyDir = 0;
+});
+
+// on-screen arrows (phones): walk while held, stop on release
+document.querySelectorAll(".walk-btn").forEach(b => {
+  const dir = b.classList.contains("left") ? -1 : 1;
+  b.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    if (!started) { start(); return; }
+    if (paused || viewing) return;
+    keyDir = dir; b.classList.add("held");
+  });
+  const release = () => { if (keyDir === dir) keyDir = 0; b.classList.remove("held"); };
+  ["pointerup", "pointerleave", "pointercancel"].forEach(t => b.addEventListener(t, release));
+  b.addEventListener("contextmenu", e => e.preventDefault());
 });
 
 // paw cursor squish, like the main site (and any press lets the sound start: browsers need one)
@@ -551,7 +566,8 @@ levelMenu.querySelectorAll(".menu-list button").forEach(b => b.addEventListener(
 // ---------- sound on / off (remembered) ----------
 const soundBtn = $(".sound-btn");
 function showSound() {
-  soundBtn.innerHTML = sound.on ? "&#9835; SOUND ON" : "&#9835; SOUND OFF";
+  soundBtn.innerHTML = "&#9835;<span class=\"sound-word\"> SOUND " + (sound.on ? "ON" : "OFF") + "</span>";
+  soundBtn.title = sound.on ? "Sound on" : "Sound off";
   soundBtn.setAttribute("aria-pressed", String(sound.on));
 }
 showSound();
@@ -559,7 +575,7 @@ soundBtn.addEventListener("click", () => { sound.toggle(); showSound(); });
 
 // little clicks for buttons and links; a mew for the cats
 document.addEventListener("click", e => {
-  if (e.target.closest(".sound-btn, .photo, .slot")) return;
+  if (e.target.closest(".sound-btn, .photo, .slot, .walk-btn")) return;
   if (e.target.closest("a, button")) sound.tick();
 });
 [billie, angel].forEach(c => c.el.addEventListener("click", () => sound.mew()));

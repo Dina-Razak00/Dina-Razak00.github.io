@@ -195,8 +195,24 @@ html.calm.focus .bg { filter: saturate(0.35) contrast(0.72) brightness(0.45); }
 .hud { position: fixed; top: 20px; left: 20px; right: 20px; z-index: 25; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
 .hud .box { padding: 6px 14px 4px; font-family: "Pixelify", sans-serif; font-size: 20px; pointer-events: auto; }
 .hud-right { display: flex; gap: 18px; align-items: flex-start; }
-.skip { color: var(--ink); text-decoration: none; }
-.skip:hover, .sound-btn:hover { background: var(--pink); }
+.skip, .resume { color: var(--ink); text-decoration: none; }
+.skip:hover, .resume:hover, .sound-btn:hover { background: var(--pink); }
+
+/* phones: hold an arrow to walk */
+.walk-pad { display: none; }
+@media (pointer: coarse), (max-width: 600px) {
+  .walk-pad { display: block; }
+  .walk-btn {
+    position: fixed; bottom: 18px; z-index: 15;
+    width: 68px; height: 68px; border: 0; padding: 0;
+    font-size: 30px; color: var(--ink);
+    touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    opacity: 0.92;
+  }
+  .walk-btn.left { left: 18px; }
+  .walk-btn.right { right: 18px; }
+  .walk-btn.held { background: var(--pink); transform: translateY(2px); }
+}
 .sound-btn { border: 0; font: inherit; color: var(--ink); }
 .sound-btn[aria-pressed="false"] { color: #9A8F7E; }
 
@@ -208,6 +224,7 @@ html.calm.focus .bg { filter: saturate(0.35) contrast(0.72) brightness(0.45); }
   font: inherit; font-family: "Pixelify", sans-serif; font-size: 20px; color: var(--ink); letter-spacing: 1px;
 }
 .menu-head .arrow { transition: transform 0.2s; }
+.menu-icon { display: none; }
 .level-menu.shut .menu-head .arrow { transform: rotate(-90deg); }
 .menu-list { list-style: none; margin: 0; padding: 0 6px 6px; }
 .level-menu.shut .menu-list { display: none; }
@@ -286,8 +303,14 @@ html.calm.focus .bg { filter: saturate(0.35) contrast(0.72) brightness(0.45); }
   .photo { width: 100px; font-size: 16px; }
   .photo img { width: 84px; height: 112px; }
   .hint { top: 64px; left: 12px; transform: none; font-size: 18px; }
-  .hud .level-menu { min-width: 0; }
+  .hud .level-menu { min-width: 0; padding: 0; }
   .menu-head { font-size: 16px; gap: 10px; }
   .menu-list button { font-size: 19px; }
-  .hud-right { gap: 14px; }
+  .hud-right { gap: 8px; }
+  .hud .box:not(.level-menu) { padding: 6px 10px 4px; white-space: nowrap; }
+  .menu-head { padding: 6px 10px 4px; }
+  .menu-word, .menu-head .arrow, .skip-arrow { display: none; }   /* phones: the level list is a ☰ icon */
+  .menu-icon { display: inline; }
+  .sound-word { display: none; }            /* just the note on phones, so RESUME fits */
+  .sound-btn[aria-pressed="false"] { text-decoration: line-through; }
 }

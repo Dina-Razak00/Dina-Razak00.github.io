@@ -24,7 +24,7 @@
   <!-- The level -->
   <div class="stage">
     <div class="world">
-      <img class="bg" src="img/play/bedroom.png" alt="">
+      <img class="bg" src="img/play/arcade.png" alt="">
       <!-- the room is dimmed so the characters and the games stand out; these layers add the light back -->
       <div class="tint"></div>
       <img class="layer lit" alt="">
@@ -64,13 +64,20 @@
   <div class="hud">
     <!-- jump to any level (open on big screens, folded on phones) -->
     <nav class="level-menu box" aria-label="Levels">
-      <button class="menu-head" aria-expanded="true">LEVELS <span class="arrow">&#9662;</span></button>
+      <button class="menu-head" aria-expanded="true" aria-label="Levels"><span class="menu-word">LEVELS</span><span class="menu-icon">&#9776;</span> <span class="arrow">&#9662;</span></button>
       <ol class="menu-list"></ol>
     </nav>
     <div class="hud-right">
       <button class="sound-btn box" aria-pressed="true">&#9835; SOUND ON</button>
-      <a class="skip box" href="site.html">SKIP &#9656;</a>
+      <a class="resume box" href="resume.pdf" target="_blank" rel="noopener">RESUME</a>
+      <a class="skip box" href="site.html">PORTFOLIO<span class="skip-arrow"> &#9656;</span></a>
     </div>
+  </div>
+
+  <!-- phones: hold an arrow to walk (no endless swiping) -->
+  <div class="walk-pad">
+    <button class="walk-btn box left" aria-label="Walk left">&#9664;</button>
+    <button class="walk-btn box right" aria-label="Walk right">&#9654;</button>
   </div>
 
   <div class="level-card"><small></small><b></b></div>

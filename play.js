@@ -20,7 +20,7 @@ const LEVELS = [
     beside: 44,                    // bubbles sit beside each machine (half a machine's width away)
     calm: true,                    // a very colourful room: washed out more, so the game screens pop
     zones: [
-      { x: 160, html: `<p>Hey! I'm Dina, a game developer from Malaysia. Here are the games I've made!</p>` },
+      { x: 180, html: `<p>Hey! I'm Dina, a game developer from Malaysia. Here are the games I've made!</p>` },
       { x: 327, shot: "img/cloudnine.jpg", html: `<h3>Project Cloud Nine</h3>
         <p class="tags">Unity · 2D &amp; 3D · My first game</p>
         <p>My first Unity project: 2D and 3D scenes to explore, things to interact with, and my own

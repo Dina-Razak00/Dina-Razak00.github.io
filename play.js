@@ -351,7 +351,7 @@ function loadLevel(i) {
   active = null;
   buildBubbles();
   snapCam = true;
-  document.querySelectorAll(".menu-list button").forEach((b, n) => b.classList.toggle("here", n === i));
+  document.querySelectorAll(".menu-list button[data-level]").forEach((b, n) => b.classList.toggle("here", n === i));
 }
 
 // ---------- main loop ----------
@@ -554,11 +554,14 @@ clearBox.querySelector(".go-next").addEventListener("click", () => goToLevel(lev
 const levelMenu = $(".level-menu");
 const menuHead = levelMenu.querySelector(".menu-head");
 levelMenu.querySelector(".menu-list").innerHTML = LEVELS.map((l, n) =>
-  `<li><button data-level="${n}"><span class="num">${String(n + 1).padStart(2, "0")}</span>${l.name}</button></li>`).join("");
+  `<li><button data-level="${n}"><span class="num">${String(n + 1).padStart(2, "0")}</span>${l.name}</button></li>`).join("") +
+  // phones: the sound switch and the Portfolio link live in this menu too, to keep the screen clear
+  `<li class="menu-extra"><button class="menu-sound"></button></li>
+   <li class="menu-extra"><a class="menu-portfolio" href="site.html">PORTFOLIO &#9656;</a></li>`;
 function foldMenu(shut) { levelMenu.classList.toggle("shut", shut); menuHead.setAttribute("aria-expanded", String(!shut)); }
 foldMenu(innerWidth <= 600);                       // folded on phones, open on big screens
 menuHead.addEventListener("click", () => foldMenu(!levelMenu.classList.contains("shut")));
-levelMenu.querySelectorAll(".menu-list button").forEach(b => b.addEventListener("click", () => {
+levelMenu.querySelectorAll(".menu-list button[data-level]").forEach(b => b.addEventListener("click", () => {
   if (innerWidth <= 600) foldMenu(true);
   goToLevel(+b.dataset.level);
 }));
@@ -569,13 +572,16 @@ function showSound() {
   soundBtn.innerHTML = "&#9835;<span class=\"sound-word\"> SOUND " + (sound.on ? "ON" : "OFF") + "</span>";
   soundBtn.title = sound.on ? "Sound on" : "Sound off";
   soundBtn.setAttribute("aria-pressed", String(sound.on));
+  menuSound.innerHTML = "&#9835; SOUND " + (sound.on ? "ON" : "OFF");
 }
+const menuSound = $(".menu-sound");
 showSound();
 soundBtn.addEventListener("click", () => { sound.toggle(); showSound(); });
+menuSound.addEventListener("click", () => { sound.toggle(); showSound(); });
 
 // little clicks for buttons and links; a mew for the cats
 document.addEventListener("click", e => {
-  if (e.target.closest(".sound-btn, .photo, .slot, .walk-btn")) return;
+  if (e.target.closest(".sound-btn, .menu-sound, .photo, .slot, .walk-btn")) return;
   if (e.target.closest("a, button")) sound.tick();
 });
 [billie, angel].forEach(c => c.el.addEventListener("click", () => sound.mew()));

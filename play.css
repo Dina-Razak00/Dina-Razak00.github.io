@@ -203,15 +203,16 @@ html.calm.focus .bg { filter: saturate(0.35) contrast(0.72) brightness(0.45); }
 @media (pointer: coarse), (max-width: 600px) {
   .walk-pad { display: block; }
   .walk-btn {
-    position: fixed; bottom: 18px; z-index: 15;
-    width: 68px; height: 68px; border: 0; padding: 0;
-    font-size: 30px; color: var(--ink);
+    position: fixed; bottom: 20px; z-index: 15;
+    width: 54px; height: 54px; border: 0; padding: 0; border-radius: 50%;
+    background: rgba(255, 248, 231, 0.28); color: rgba(255, 248, 231, 0.9);
+    box-shadow: inset 0 0 0 2px rgba(255, 248, 231, 0.45);
+    font-size: 22px; line-height: 54px; text-align: center;
     touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-    opacity: 0.92;
   }
-  .walk-btn.left { left: 18px; }
-  .walk-btn.right { right: 18px; }
-  .walk-btn.held { background: var(--pink); transform: translateY(2px); }
+  .walk-btn.left { left: 16px; }
+  .walk-btn.right { right: 16px; }
+  .walk-btn.held { background: rgba(207, 174, 197, 0.6); color: #fff; }
 }
 .sound-btn { border: 0; font: inherit; color: var(--ink); }
 .sound-btn[aria-pressed="false"] { color: #9A8F7E; }
@@ -225,6 +226,11 @@ html.calm.focus .bg { filter: saturate(0.35) contrast(0.72) brightness(0.45); }
 }
 .menu-head .arrow { transition: transform 0.2s; }
 .menu-icon { display: none; }
+.menu-extra { display: none; }
+.menu-list .menu-portfolio {
+  display: block; padding: 5px 8px 3px; color: var(--ink); text-decoration: none; font-size: 21px;
+}
+.menu-list .menu-portfolio:hover { background: #F1E4EC; }
 .level-menu.shut .menu-head .arrow { transform: rotate(-90deg); }
 .menu-list { list-style: none; margin: 0; padding: 0 6px 6px; }
 .level-menu.shut .menu-list { display: none; }
@@ -311,6 +317,10 @@ html.calm.focus .bg { filter: saturate(0.35) contrast(0.72) brightness(0.45); }
   .menu-head { padding: 6px 10px 4px; }
   .menu-word, .menu-head .arrow, .skip-arrow { display: none; }   /* phones: the level list is a ☰ icon */
   .menu-icon { display: inline; }
+  .hud-right .sound-btn, .hud-right .skip, .hint { display: none; }   /* phones: just ☰ and RESUME on screen */
+  .menu-extra { display: list-item; border-top: 2px dashed #E3D3DC; }
+  .menu-extra + .menu-extra { border-top: 0; }
+  .menu-list .menu-portfolio { font-size: 19px; }
   .sound-word { display: none; }            /* just the note on phones, so RESUME fits */
   .sound-btn[aria-pressed="false"] { text-decoration: line-through; }
 }

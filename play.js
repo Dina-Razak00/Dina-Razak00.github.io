@@ -145,14 +145,14 @@ function shelfHtml(z) {
   const slots = z.shelf.map(i => `<button class="slot" data-skill="${i}" title="${skills[i].name}">${pixelSvg(sprites[skills[i].sprite])}</button>`).join("");
   return `${z.intro ? `<p class="shop-intro">${z.intro}</p>` : ""}<h3>${z.title}</h3>
     <div class="inv">${slots}</div>
-    <div class="inv-info"><b></b><p></p></div>`;
+    <div class="inv-info">${z.shelf.map(i => `<div data-skill="${i}"><b>${skills[i].name}</b><p>${skills[i].desc}</p></div>`).join("")}</div>`;
 }
 function pickSlot(box, i) {
   if (box.picked !== undefined && box.picked !== i) sound.pick();   // a chime each time a new item is picked
   box.picked = i;
   box.querySelectorAll(".slot").forEach(s => s.classList.toggle("picked", +s.dataset.skill === i));
-  box.querySelector(".inv-info b").textContent = skills[i].name;
-  box.querySelector(".inv-info p").textContent = skills[i].desc;
+  // every item's text sits in the same spot, so the box is always as tall as the longest one and never jumps
+  box.querySelectorAll(".inv-info > div").forEach(d => d.classList.toggle("on", +d.dataset.skill === i));
 }
 let L = LEVELS[0], levelIndex = 0;
 

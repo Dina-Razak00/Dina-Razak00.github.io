@@ -146,6 +146,9 @@ html.calm.focus .bg { filter: saturate(0.35) contrast(0.72) brightness(0.45); }
 .bubble .slot svg { width: 36px; height: 36px; }
 .bubble .slot:hover { transform: translateY(-2px); }
 .bubble .slot.picked { background: var(--cream); box-shadow: inset 0 0 0 3px var(--ink), 0 0 0 4px var(--pink); }
+.bubble .inv-info { display: grid; }
+.bubble .inv-info > div { grid-area: 1 / 1; visibility: hidden; }
+.bubble .inv-info > div.on { visibility: visible; }
 .bubble .inv-info b { display: block; font-family: "Pixelify", sans-serif; font-size: 22px; color: var(--pink-deep); }
 .bubble .inv-info p { margin-top: 2px; font-size: 22px; }
 
